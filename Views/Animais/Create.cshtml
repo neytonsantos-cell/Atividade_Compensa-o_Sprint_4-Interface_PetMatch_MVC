@@ -23,7 +23,8 @@
                 </div>
                 <img id="previewFoto" src="#" alt="Preview" class="d-none" />
             </label>
-            <input asp-for="FotoUpload" type="file" id="FotoUpload" accept="image/*" class="d-none" onchange="mostrarPreview(this)" />
+            <input asp-for="FotoUpload" type="file" id="FotoUpload" accept="image/*" class="d-none"
+                   onchange="mostrarPreview(this)" />
         </div>
 
         <!-- Coluna da Direita: Campos de Identificação -->
@@ -46,13 +47,22 @@
                     <span asp-validation-for="Especie" class="text-danger small"></span>
                 </div>
 
-                <div class="col-12">
+                <div class="col-md-8">
                     <label asp-for="Raca" class="pm-label"></label>
                     <input asp-for="Raca" class="pm-input" placeholder="Ex.: Sem raça definida (SRD), Labrador ..." />
                     <span asp-validation-for="Raca" class="text-danger small"></span>
                 </div>
 
-                <div class="col-12">
+                <div class="col-md-4">
+                    <label asp-for="Status" class="pm-label">Status de Adoção</label>
+                    <select asp-for="Status" class="pm-select">
+                        <option value="Disponível">Disponível</option>
+                        <option value="Adotado">Adotado</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
                     <label asp-for="Sexo" class="pm-label"></label>
                     <select asp-for="Sexo" class="pm-select">
                         <option value="">Ex.: Macho / Fêmea</option>
@@ -62,7 +72,7 @@
                     <span asp-validation-for="Sexo" class="text-danger small"></span>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label asp-for="Porte" class="pm-label"></label>
                     <select asp-for="Porte" class="pm-select">
                         <option value="">Ex.: Pequeno / Médio / Grande</option>
@@ -73,7 +83,7 @@
                     <span asp-validation-for="Porte" class="text-danger small"></span>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label asp-for="FaixaEtaria" class="pm-label"></label>
                     <select asp-for="FaixaEtaria" class="pm-select">
                         <option value="">Ex.: Filhote / Adulto / Idoso</option>
@@ -133,20 +143,3 @@
     </div>
 </form>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        function mostrarPreview(input) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    document.getElementById('placeholderFoto').classList.add('d-none');
-                    var img = document.getElementById('previewFoto');
-                    img.src = e.target.result;
-                    img.classList.remove('d-none');
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
-}

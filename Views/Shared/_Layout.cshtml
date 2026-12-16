@@ -28,16 +28,8 @@
 
                     <!-- Logotipo PetMatch -->
                     <div class="sidebar-brand">
-                        <svg width="68" height="64" viewBox="0 0 80 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Pino laranja -->
-                            <path d="M58 8C51.3726 8 46 13.3726 46 20C46 28.5 58 40 58 40C58 40 70 28.5 70 20C70 13.3726 64.6274 8 58 8ZM58 24.5C55.5147 24.5 53.5 22.4853 53.5 20C53.5 17.5147 55.5147 15.5 58 15.5C60.4853 15.5 62.5 17.5147 62.5 20C62.5 22.4853 60.4853 24.5 58 24.5Z" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <!-- Mão e Pets em Verde Água -->
-                            <path d="M12 52C18 52 24 58 34 58H50C54 58 56 54 52 52L38 48" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 60C22 66 38 68 54 62C60 60 64 55 62 52" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round"/>
-                            <path d="M22 48V30C22 23 27 18 33 18C37 18 40 21 41 25L45 27C47 28 47 31 44 33L39 35V46" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M31 48V39L28 36V41L31 39L35 37V41L31 39" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <span>PETMATCH</span>
+                        <img src="~/images/Logo Horizontal - Claro.svg" alt="PetMatch" style="max-width: 110px; height: auto;" />
+                        
                         <div class="user-badge mt-2">
                             <span class="badge" style="background-color: @(isAdmin ? "#F97316" : "#0D9488"); font-size: 0.7rem;">
                                 @(isAdmin ? "ADMINISTRADOR" : "CLIENTE")
@@ -59,7 +51,7 @@
                             <li>
                                 <a asp-controller="Animais" asp-action="Create"
                                    class="@(controllerAtual == "Animais" && actionAtual == "Create" ? "active" : "")">
-                                    <i class="bi bi-plus-circle-fill fs-5"></i>
+                                    <img src="~/images/icone-cadastrar-animal.svg" alt="Cadastrar Animal" width="22" height="22" />
                                     <span class="nav-text">Cadastrar Animal</span>
                                 </a>
                             </li>
@@ -68,7 +60,7 @@
                         <li>
                             <a asp-controller="Animais" asp-action="Index"
                                class="@(controllerAtual == "Animais" && actionAtual == "Index" ? "active" : "")">
-                                <i class="bi bi-search-heart-fill fs-5"></i>
+                                <img src="~/images/icone-listar-animal.svg" alt="Cadastrar Animal" width="22" height="22" />
                                 <span class="nav-text">Listar Animal</span>
                             </a>
                         </li>

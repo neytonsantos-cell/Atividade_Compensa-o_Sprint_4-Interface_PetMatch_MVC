@@ -19,14 +19,13 @@ namespace PetMatch.Controllers
             _env = env;
         }
 
-        // GET: /Animais (Acessível para Admin e Cliente)
+        // GET: /Animais (Acessível para Admin e Cliente - Ordenado por Nome)
         public async Task<IActionResult> Index(string? buscaNome, string? filtroEspecie, string? filtroStatus)
         {
             var query = _context.Animais
                 .Include(a => a.Ong)
                 .AsQueryable();
 
-            // Filtros da tela "Lista de Animais" do protótipo
             if (!string.IsNullOrWhiteSpace(buscaNome))
             {
                 query = query.Where(a => a.Nome.Contains(buscaNome));
@@ -42,13 +41,26 @@ namespace PetMatch.Controllers
                 query = query.Where(a => a.Status == filtroStatus);
             }
 
-            // Mantém os valores selecionados nos filtros da View
             ViewBag.BuscaNome = buscaNome;
             ViewBag.FiltroEspecie = filtroEspecie;
             ViewBag.FiltroStatus = filtroStatus;
 
-            var listaAnimais = await query.OrderByDescending(a => a.DataCadastro).ToListAsync();
+            var listaAnimais = await query.OrderBy(a => a.Nome).ToListAsync();
             return View(listaAnimais);
+        }
+
+        // GET: /Animais/Details/5 (Acessível para Admin e Cliente)
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var animal = await _context.Animais
+                .Include(a => a.Ong)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (animal == null) return NotFound();
+
+            return View(animal);
         }
 
         // GET: /Animais/Create (Somente Admin)
@@ -56,7 +68,7 @@ namespace PetMatch.Controllers
         public IActionResult Create()
         {
             CarregarDropdownOngs();
-            return View(new Animal());
+            return View(new Animal { Status = "Disponível" });
         }
 
         // POST: /Animais/Create (Somente Admin)
@@ -65,15 +77,24 @@ namespace PetMatch.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(Animal animal)
         {
+            ModelState.Remove("Ong");
+
             if (ModelState.IsValid)
             {
                 if (animal.FotoUpload != null)
                 {
                     animal.FotoUrl = await SalvarImagemAsync(animal.FotoUpload);
                 }
+                else
+                {
+                    animal.FotoUrl = ObterFotoPadrao(animal.Especie);
+                }
 
                 animal.DataCadastro = DateTime.Now;
-                animal.Status = "Disponível";
+                if (string.IsNullOrWhiteSpace(animal.Status))
+                {
+                    animal.Status = "Disponível";
+                }
 
                 _context.Add(animal);
                 await _context.SaveChangesAsync();
@@ -107,14 +128,19 @@ namespace PetMatch.Controllers
         {
             if (id != animal.Id) return NotFound();
 
+            ModelState.Remove("Ong");
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    // Se o admin enviou uma nova foto, substitui a antiga
                     if (animal.FotoUpload != null)
                     {
                         animal.FotoUrl = await SalvarImagemAsync(animal.FotoUpload);
+                    }
+                    else if (string.IsNullOrEmpty(animal.FotoUrl))
+                    {
+                        animal.FotoUrl = ObterFotoPadrao(animal.Especie);
                     }
 
                     _context.Update(animal);
@@ -153,14 +179,22 @@ namespace PetMatch.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Método auxiliar para popular o select de ONGs
+        private string? ObterFotoPadrao(string especie)
+        {
+            return especie switch
+            {
+                "Cachorro" => "/images/Cachorro.jpg",
+                "Gato" => "/images/Gato.jpg",
+                _ => null
+            };
+        }
+
         private void CarregarDropdownOngs(int? ongSelecionadaId = null)
         {
             var ongs = _context.Ongs.Where(o => o.Ativa).OrderBy(o => o.Nome).ToList();
             ViewBag.Ongs = new SelectList(ongs, "Id", "Nome", ongSelecionadaId);
         }
 
-        // Método auxiliar para salvar o upload da foto em wwwroot/images/uploads
         private async Task<string> SalvarImagemAsync(IFormFile arquivo)
         {
             string pastaUploads = Path.Combine(_env.WebRootPath, "images", "uploads");

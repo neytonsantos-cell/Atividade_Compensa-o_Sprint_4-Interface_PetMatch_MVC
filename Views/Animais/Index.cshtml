@@ -26,10 +26,10 @@
     </div>
 }
 
-<!-- Card de Filtros (Idêntico ao Protótipo) -->
+<!-- Card de Filtros Responsivo -->
 <div class="pm-card mb-4">
     <form asp-action="Index" method="get" class="row g-3 align-items-end">
-        <div class="col-md-4">
+        <div class="col-12 col-md-6 col-xl-4">
             <label class="pm-label">Buscar por Nome</label>
             <div class="position-relative">
                 <i class="bi bi-search position-absolute" style="left: 14px; top: 11px; color: #64748B;"></i>
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-12 col-sm-6 col-md-3 col-xl-3">
             <label class="pm-label">Espécie</label>
             <select name="filtroEspecie" class="pm-select">
                 <option value="">Selecione a espécie</option>
@@ -48,7 +48,7 @@
             </select>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-12 col-sm-6 col-md-3 col-xl-2">
             <label class="pm-label">Status</label>
             <select name="filtroStatus" class="pm-select">
                 <option value="">Disponível / Adotado</option>
@@ -57,9 +57,9 @@
             </select>
         </div>
 
-        <div class="col-md-2 d-flex gap-2">
-            <button type="submit" class="btn-pm-teal w-100">BUSCAR</button>
-            <a asp-action="Index" class="btn-pm-outline w-100">LIMPAR</a>
+        <div class="col-12 col-xl-3 d-flex gap-2">
+            <button type="submit" class="btn-pm-teal flex-fill">BUSCAR</button>
+            <a asp-action="Index" class="btn-pm-outline flex-fill">LIMPAR</a>
         </div>
     </form>
 </div>
@@ -73,17 +73,14 @@
                 <th>ESPÉCIE / PORTE</th>
                 <th>ONG RESPONSÁVEL</th>
                 <th>STATUS</th>
-                @if (isAdmin)
-                {
-                    <th class="text-center">AÇÕES</th>
-                }
+                <th class="text-center">AÇÕES</th>
             </tr>
         </thead>
         <tbody>
             @if (!Model.Any())
             {
                 <tr>
-                    <td colspan="@(isAdmin ? 5 : 4)" class="text-center py-4 text-muted">
+                    <td colspan="5" class="text-center py-4 text-muted">
                         Nenhum animal encontrado com os filtros informados.
                     </td>
                 </tr>
@@ -94,7 +91,7 @@
                 {
                     <tr>
                         <td>
-                            <div class="d-flex align-items-center gap-3">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="d-flex align-items-center gap-3 text-decoration-none" style="color: inherit;">
                                 @if (!string.IsNullOrEmpty(item.FotoUrl))
                                 {
                                     <img src="@item.FotoUrl" alt="@item.Nome" class="pet-avatar" />
@@ -107,10 +104,10 @@
                                     </div>
                                 }
                                 <div>
-                                    <span class="fw-bold d-block">@item.Nome</span>
+                                    <span class="fw-bold d-block" style="color: #1A365D;">@item.Nome</span>
                                     <small class="text-muted">@item.Raca • @item.FaixaEtaria</small>
                                 </div>
-                            </div>
+                            </a>
                         </td>
                         <td>@item.Especie / @item.Porte</td>
                         <td>@(item.Ong?.Nome ?? "Não informada")</td>
@@ -125,10 +122,16 @@
                             }
                         </td>
 
-                        @if (isAdmin)
-                        {
-                            <td class="text-center">
-                                <div class="d-inline-flex gap-3">
+                        <td class="text-center">
+                            <div class="d-inline-flex gap-3 align-items-center">
+                                <!-- Visualizar Ficha (Admin e Cliente) -->
+                                <a asp-action="Details" asp-route-id="@item.Id" title="Visualizar Ficha do Animal"
+                                   style="color: #0D9488; font-size: 1.15rem;">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+
+                                @if (isAdmin)
+                                {
                                     <a asp-action="Edit" asp-route-id="@item.Id" title="Editar Animal"
                                        style="color: #64748B; font-size: 1.1rem;">
                                         <i class="bi bi-pencil"></i>
@@ -139,9 +142,9 @@
                                             onclick="confirmarExclusao(@item.Id, '@item.Nome')">
                                         <i class="bi bi-trash"></i>
                                     </button>
-                                </div>
-                            </td>
-                        }
+                                }
+                            </div>
+                        </td>
                     </tr>
                 }
             }
@@ -178,14 +181,5 @@
         </div>
     </div>
 
-    @section Scripts {
-        <script>
-            function confirmarExclusao(id, nome) {
-                document.getElementById('idAnimalExcluir').value = id;
-                document.getElementById('nomeAnimalExcluir').innerText = nome;
-                var modal = new bootstrap.Modal(document.getElementById('modalExcluir'));
-                modal.show();
-            }
-        </script>
-    }
+   
 }

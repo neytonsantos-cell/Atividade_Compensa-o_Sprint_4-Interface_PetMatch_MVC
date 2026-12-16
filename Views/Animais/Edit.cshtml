@@ -35,7 +35,8 @@
                     <img id="previewFoto" src="#" alt="Preview" class="d-none" />
                 }
             </label>
-            <input asp-for="FotoUpload" type="file" id="FotoUpload" accept="image/*" class="d-none" onchange="mostrarPreview(this)" />
+            <input asp-for="FotoUpload" type="file" id="FotoUpload" accept="image/*" class="d-none"
+                   onchange="mostrarPreview(this)" />
             <small class="text-muted d-block text-center mt-1">Clique na imagem para trocar</small>
         </div>
 
@@ -70,6 +71,7 @@
                         <option value="Disponível">Disponível</option>
                         <option value="Adotado">Adotado</option>
                     </select>
+                    <span asp-validation-for="Status" class="text-danger small"></span>
                 </div>
 
                 <div class="col-md-4">
@@ -147,20 +149,3 @@
     </div>
 </form>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        function mostrarPreview(input) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function (e) {
-                    document.getElementById('placeholderFoto').classList.add('d-none');
-                    var img = document.getElementById('previewFoto');
-                    img.src = e.target.result;
-                    img.classList.remove('d-none');
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-    </script>
-}

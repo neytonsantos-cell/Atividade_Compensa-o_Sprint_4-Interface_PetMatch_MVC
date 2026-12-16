@@ -1,0 +1,176 @@
+@model PetMatch.Models.Animal
+
+@{
+    ViewData["Title"] = "Detalhes do Animal - " + Model.Nome;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<!-- Cabeçalho -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <a asp-action="Index" class="btn-pm-outline" style="padding: 8px 14px;" title="Voltar para a lista">
+            <i class="bi bi-arrow-left"></i> VOLTAR
+        </a>
+        <h1 class="page-title">FICHA DO ANIMAL</h1>
+    </div>
+
+    @if (isAdmin)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-pm-orange">
+            <i class="bi bi-pencil"></i> EDITAR ANIMAL
+        </a>
+    }
+</div>
+
+<div class="row g-4">
+    <!-- Coluna da Esquerda: Foto e Status -->
+    <div class="col-12 col-lg-4">
+        <div class="pm-card text-center h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="mb-3" style="border-radius: 10px; overflow: hidden; border: 1px solid #E2E8F0; background-color: #F8FAFC; height: 290px; display: flex; align-items: center; justify-content: center;">
+                    @if (!string.IsNullOrEmpty(Model.FotoUrl))
+                    {
+                        <img src="@Model.FotoUrl" alt="@Model.Nome" style="width: 100%; height: 100%; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="text-muted">
+                            <i class="bi bi-heart-fill" style="font-size: 3.5rem; color: #CBD5E1;"></i>
+                            <p class="small mt-2 mb-0">Sem foto cadastrada</p>
+                        </div>
+                    }
+                </div>
+
+                <h2 class="fw-bold mb-1" style="color: #1A365D; font-size: 1.6rem;">@Model.Nome</h2>
+                <p class="text-muted mb-3">@Model.Especie • @Model.Raca</p>
+
+                <div class="mb-3">
+                    @if (Model.Status == "Disponível")
+                    {
+                        <span class="badge-disponivel" style="font-size: 0.9rem; padding: 7px 20px;">
+                            <i class="bi bi-check-circle me-1"></i> Disponível para Adoção
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge-adotado" style="font-size: 0.9rem; padding: 7px 20px;">
+                            <i class="bi bi-house-heart me-1"></i> Já Adotado
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <div class="pt-3 border-top text-muted small">
+                Cadastrado em @Model.DataCadastro.ToString("dd/MM/yyyy")
+            </div>
+        </div>
+    </div>
+
+    <!-- Coluna da Direita: Características, Saúde, Temperamento e ONG -->
+    <div class="col-12 col-lg-8">
+        <div class="pm-card mb-4">
+            <h2 class="section-title">CARACTERÍSTICAS GERAIS</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="p-3" style="background-color: #F8FAFC; border-radius: 10px; border: 1px solid #E2E8F0;">
+                        <small class="text-muted d-block fw-semibold">Espécie</small>
+                        <span class="fw-bold" style="color: #1A365D;">@Model.Especie</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3" style="background-color: #F8FAFC; border-radius: 10px; border: 1px solid #E2E8F0;">
+                        <small class="text-muted d-block fw-semibold">Sexo</small>
+                        <span class="fw-bold" style="color: #1A365D;">@Model.Sexo</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3" style="background-color: #F8FAFC; border-radius: 10px; border: 1px solid #E2E8F0;">
+                        <small class="text-muted d-block fw-semibold">Porte</small>
+                        <span class="fw-bold" style="color: #1A365D;">@Model.Porte</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3" style="background-color: #F8FAFC; border-radius: 10px; border: 1px solid #E2E8F0;">
+                        <small class="text-muted d-block fw-semibold">Faixa Etária</small>
+                        <span class="fw-bold" style="color: #1A365D;">@Model.FaixaEtaria</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saúde e Cuidados -->
+            <h2 class="section-title mt-4">SAÚDE E CUIDADOS</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge px-3 py-2" style="border-radius: 10px; font-size: 0.85rem; background-color: @(Model.Vacinado ? "#CCFBF1" : "#F1F5F9"); color: @(Model.Vacinado ? "#0D9488" : "#64748B");">
+                    <i class="bi @(Model.Vacinado ? "bi-check-circle-fill" : "bi-x-circle") me-1"></i>
+                    @(Model.Vacinado ? "Vacinado" : "Não Vacinado")
+                </span>
+
+                <span class="badge px-3 py-2" style="border-radius: 10px; font-size: 0.85rem; background-color: @(Model.Castrado ? "#CCFBF1" : "#F1F5F9"); color: @(Model.Castrado ? "#0D9488" : "#64748B");">
+                    <i class="bi @(Model.Castrado ? "bi-check-circle-fill" : "bi-x-circle") me-1"></i>
+                    @(Model.Castrado ? "Castrado" : "Não Castrado")
+                </span>
+
+                <span class="badge px-3 py-2" style="border-radius: 10px; font-size: 0.85rem; background-color: @(Model.Vermifugado ? "#CCFBF1" : "#F1F5F9"); color: @(Model.Vermifugado ? "#0D9488" : "#64748B");">
+                    <i class="bi @(Model.Vermifugado ? "bi-check-circle-fill" : "bi-x-circle") me-1"></i>
+                    @(Model.Vermifugado ? "Vermifugado" : "Não Vermifugado")
+                </span>
+
+                <span class="badge px-3 py-2" style="border-radius: 10px; font-size: 0.85rem; background-color: @(Model.PossuiDeficiencia ? "#FFEDD5" : "#F1F5F9"); color: @(Model.PossuiDeficiencia ? "#EA580C" : "#64748B");">
+                    <i class="bi @(Model.PossuiDeficiencia ? "bi-exclamation-circle-fill" : "bi-check-circle") me-1"></i>
+                    @(Model.PossuiDeficiencia ? "Possui deficiência / cuidados especiais" : "Sem deficiência")
+                </span>
+            </div>
+
+            <!-- Observações e Temperamento -->
+            <h2 class="section-title mt-4">OBSERVAÇÕES E TEMPERAMENTO</h2>
+            <div class="p-3" style="background-color: #F8FAFC; border-radius: 10px; border: 1px solid #E2E8F0; min-height: 90px;">
+                @if (!string.IsNullOrWhiteSpace(Model.Observacoes))
+                {
+                    <p class="mb-0" style="color: #1A365D; line-height: 1.6;">@Model.Observacoes</p>
+                }
+                else
+                {
+                    <p class="mb-0 text-muted fst-italic">Nenhuma observação adicional registrada para este animal.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Card da ONG Responsável -->
+        <div class="pm-card" style="border-left: 4px solid #0D9488;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <small class="text-uppercase fw-bold" style="color: #0D9488; letter-spacing: 0.5px;">ONG / Abrigo Responsável</small>
+                    <h3 class="h5 fw-bold mt-1 mb-2" style="color: #1A365D;">@(Model.Ong?.Nome ?? "Não informada")</h3>
+
+                    @if (Model.Ong != null)
+                    {
+                        <div class="d-flex flex-wrap gap-3 small text-muted">
+                            @if (!string.IsNullOrEmpty(Model.Ong.Cidade))
+                            {
+                                <span><i class="bi bi-geo-alt-fill me-1" style="color: #F97316;"></i>@Model.Ong.Cidade</span>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Ong.Telefone))
+                            {
+                                <span><i class="bi bi-telephone-fill me-1" style="color: #0D9488;"></i>@Model.Ong.Telefone</span>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Ong.Email))
+                            {
+                                <span><i class="bi bi-envelope-fill me-1" style="color: #0D9488;"></i>@Model.Ong.Email</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                @if (Model.Status == "Disponível" && Model.Ong != null && !string.IsNullOrEmpty(Model.Ong.Email))
+                {
+                    <a href="mailto:@Model.Ong.Email?subject=Interesse em adotar @Model.Nome (PetMatch)" class="btn-pm-teal">
+                        <i class="bi bi-heart-fill"></i> QUERO ADOTAR
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
