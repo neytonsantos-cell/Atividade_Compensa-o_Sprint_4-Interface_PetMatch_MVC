@@ -1,0 +1,38 @@
+## .NET / Visual Studio / VS Code
+bin/
+obj/
+out/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.tmp
+*.temp
+
+## VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Configurações sensíveis locais (senhas de banco em desenvolvimento)
+appsettings.Development.json
+secrets.json
+
+## Banco de dados local (caso crie arquivos .mdf/.ldf)
+*.mdf
+*.ldf
+*.ndf
+
+## Uploads de fotos de teste dos animais
+wwwroot/images/uploads/*
+!wwwroot/images/uploads/.gitkeep
+
+## Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini

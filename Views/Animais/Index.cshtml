@@ -1,0 +1,191 @@
+@model IEnumerable<PetMatch.Models.Animal>
+
+@{
+    ViewData["Title"] = "Lista de Animais";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<!-- Cabeçalho da Tela -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title">LISTA DE ANIMAIS</h1>
+
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn-pm-orange">
+            <i class="bi bi-plus-lg"></i> NOVO ANIMAL
+        </a>
+    }
+</div>
+
+<!-- Mensagem de Feedback (Cadastro / Edição / Exclusão) -->
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mb-4" style="border-radius: 10px;" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Sucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+}
+
+<!-- Card de Filtros (Idêntico ao Protótipo) -->
+<div class="pm-card mb-4">
+    <form asp-action="Index" method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="pm-label">Buscar por Nome</label>
+            <div class="position-relative">
+                <i class="bi bi-search position-absolute" style="left: 14px; top: 11px; color: #64748B;"></i>
+                <input type="text" name="buscaNome" value="@ViewBag.BuscaNome" class="pm-input"
+                       style="padding-left: 38px;" placeholder="Buscar por nome..." />
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label class="pm-label">Espécie</label>
+            <select name="filtroEspecie" class="pm-select">
+                <option value="">Selecione a espécie</option>
+                <option value="Cachorro" selected="@(ViewBag.FiltroEspecie == "Cachorro")">Cachorro</option>
+                <option value="Gato" selected="@(ViewBag.FiltroEspecie == "Gato")">Gato</option>
+                <option value="Outro" selected="@(ViewBag.FiltroEspecie == "Outro")">Outro</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="pm-label">Status</label>
+            <select name="filtroStatus" class="pm-select">
+                <option value="">Disponível / Adotado</option>
+                <option value="Disponível" selected="@(ViewBag.FiltroStatus == "Disponível")">Disponível</option>
+                <option value="Adotado" selected="@(ViewBag.FiltroStatus == "Adotado")">Adotado</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn-pm-teal w-100">BUSCAR</button>
+            <a asp-action="Index" class="btn-pm-outline w-100">LIMPAR</a>
+        </div>
+    </form>
+</div>
+
+<!-- Tabela de Animais -->
+<div class="pm-table-wrapper">
+    <table class="pm-table">
+        <thead>
+            <tr>
+                <th>ANIMAL</th>
+                <th>ESPÉCIE / PORTE</th>
+                <th>ONG RESPONSÁVEL</th>
+                <th>STATUS</th>
+                @if (isAdmin)
+                {
+                    <th class="text-center">AÇÕES</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="@(isAdmin ? 5 : 4)" class="text-center py-4 text-muted">
+                        Nenhum animal encontrado com os filtros informados.
+                    </td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                @if (!string.IsNullOrEmpty(item.FotoUrl))
+                                {
+                                    <img src="@item.FotoUrl" alt="@item.Nome" class="pet-avatar" />
+                                }
+                                else
+                                {
+                                    <div class="pet-avatar d-flex align-items-center justify-content-center"
+                                         style="background-color: #E2E8F0; color: #1A365D; font-weight: 700;">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </div>
+                                }
+                                <div>
+                                    <span class="fw-bold d-block">@item.Nome</span>
+                                    <small class="text-muted">@item.Raca • @item.FaixaEtaria</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@item.Especie / @item.Porte</td>
+                        <td>@(item.Ong?.Nome ?? "Não informada")</td>
+                        <td>
+                            @if (item.Status == "Disponível")
+                            {
+                                <span class="badge-disponivel">Disponível</span>
+                            }
+                            else
+                            {
+                                <span class="badge-adotado">Adotado</span>
+                            }
+                        </td>
+
+                        @if (isAdmin)
+                        {
+                            <td class="text-center">
+                                <div class="d-inline-flex gap-3">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" title="Editar Animal"
+                                       style="color: #64748B; font-size: 1.1rem;">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <button type="button" class="btn btn-link p-0 border-0" title="Excluir Animal"
+                                            style="color: #64748B; font-size: 1.1rem;"
+                                            onclick="confirmarExclusao(@item.Id, '@item.Nome')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        }
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    <!-- Rodapé da Tabela com Contagem -->
+    <div class="px-4 py-3 d-flex justify-content-between align-items-center bg-white">
+        <span class="small text-muted">Exibindo @Model.Count() animais cadastrados</span>
+    </div>
+</div>
+
+<!-- Modal de Confirmação de Exclusão (Somente Admin) -->
+@if (isAdmin)
+{
+    <div class="modal fade" id="modalExcluir" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 12px; border: none;">
+                <div class="modal-header" style="background-color: #1A365D; color: #FFFFFF; border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h5 class="modal-title fw-bold">Confirmar Exclusão</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <p class="mb-0">Tem certeza que deseja excluir o animal <strong id="nomeAnimalExcluir"></strong>? Esta ação não poderá ser desfeita.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn-pm-outline" data-bs-dismiss="modal">CANCELAR</button>
+                    <form id="formExcluir" asp-action="Delete" method="post">
+                        <input type="hidden" name="id" id="idAnimalExcluir" />
+                        <button type="submit" class="btn-pm-orange">EXCLUIR</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            function confirmarExclusao(id, nome) {
+                document.getElementById('idAnimalExcluir').value = id;
+                document.getElementById('nomeAnimalExcluir').innerText = nome;
+                var modal = new bootstrap.Modal(document.getElementById('modalExcluir'));
+                modal.show();
+            }
+        </script>
+    }
+}

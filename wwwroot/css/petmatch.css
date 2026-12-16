@@ -1,0 +1,394 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --pm-navy: #1A365D;
+    --pm-navy-light: #2B4C7E;
+    --pm-teal: #0D9488;
+    --pm-teal-hover: #0F766E;
+    --pm-orange: #F97316;
+    --pm-orange-hover: #EA580C;
+    --pm-bg: #F8FAFC;
+    --pm-white: #FFFFFF;
+    --pm-slate: #64748B;
+    --pm-border: #CBD5E1;
+    --pm-radius: 10px;
+}
+
+* {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--pm-bg);
+    color: var(--pm-navy);
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================== LAYOUT COM SIDEBAR ==================== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--pm-navy);
+    color: var(--pm-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 16px;
+    position: relative;
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+    width: 78px;
+    padding: 24px 10px;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--pm-teal);
+    background-color: var(--pm-navy);
+    color: var(--pm-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    right: 22px;
+}
+
+.sidebar-brand {
+    text-align: center;
+    margin-top: 28px;
+    margin-bottom: 32px;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+.sidebar.collapsed .sidebar-brand span,
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .user-badge {
+    display: none;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--pm-white);
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: var(--pm-radius);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    position: relative;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 14px;
+    right: 14px;
+    height: 3px;
+    background-color: var(--pm-orange);
+    border-radius: 2px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 36px 44px;
+    background-color: var(--pm-white);
+    overflow-x: auto;
+}
+
+/* ==================== TIPOGRAFIA & TÍTULOS ==================== */
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--pm-navy);
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pm-navy);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* ==================== INPUTS & BOTÕES (10px) ==================== */
+.pm-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pm-navy);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.pm-input, .pm-select, .pm-textarea {
+    width: 100%;
+    border: 1.5px solid var(--pm-navy);
+    border-radius: var(--pm-radius);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--pm-navy);
+    background-color: var(--pm-white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pm-input::placeholder, .pm-textarea::placeholder {
+    color: var(--pm-slate);
+}
+
+.pm-input:focus, .pm-select:focus, .pm-textarea:focus {
+    border-color: var(--pm-teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.btn-pm-orange {
+    background-color: var(--pm-orange);
+    color: var(--pm-white);
+    border: none;
+    border-radius: var(--pm-radius);
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-pm-orange:hover {
+    background-color: var(--pm-orange-hover);
+    color: var(--pm-white);
+}
+
+.btn-pm-teal {
+    background-color: var(--pm-teal);
+    color: var(--pm-white);
+    border: none;
+    border-radius: var(--pm-radius);
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-pm-teal:hover {
+    background-color: var(--pm-teal-hover);
+    color: var(--pm-white);
+}
+
+.btn-pm-outline {
+    background-color: var(--pm-white);
+    color: var(--pm-navy);
+    border: 1.5px solid var(--pm-navy);
+    border-radius: var(--pm-radius);
+    padding: 9px 22px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-pm-outline:hover {
+    background-color: var(--pm-bg);
+    color: var(--pm-navy);
+}
+
+/* ==================== CARDS, TABELA E BADGES ==================== */
+.pm-card {
+    background-color: var(--pm-white);
+    border: 1px solid #E2E8F0;
+    border-radius: var(--pm-radius);
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(26, 54, 93, 0.04);
+}
+
+.pm-table-wrapper {
+    border: 1px solid #E2E8F0;
+    border-radius: var(--pm-radius);
+    overflow: hidden;
+    background-color: var(--pm-white);
+}
+
+.pm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pm-table thead {
+    background-color: var(--pm-navy);
+    color: var(--pm-white);
+}
+
+.pm-table th {
+    padding: 14px 18px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.pm-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.pet-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #E2E8F0;
+}
+
+.badge-disponivel {
+    background-color: #CCFBF1;
+    color: #0D9488;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.badge-adotado {
+    background-color: #FFEDD5;
+    color: #EA580C;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* ==================== UPLOAD DE FOTO ==================== */
+.photo-upload-box {
+    border: 2px dashed var(--pm-border);
+    border-radius: var(--pm-radius);
+    background-color: var(--pm-bg);
+    height: 215px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    padding: 16px;
+    transition: border-color 0.2s;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-upload-box:hover {
+    border-color: var(--pm-teal);
+}
+
+.photo-upload-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ==================== TELA DE LOGIN ==================== */
+.login-topbar {
+    background: linear-gradient(90deg, #1A365D 0%, #2C5282 50%, #1A365D 100%);
+    color: var(--pm-white);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+.login-topbar a {
+    color: var(--pm-white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-left: 28px;
+    text-transform: uppercase;
+}
+
+.login-container {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background-color: var(--pm-bg);
+}
+
+.login-card {
+    background-color: var(--pm-white);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 10px 25px rgba(26, 54, 93, 0.06);
+}

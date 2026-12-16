@@ -1,0 +1,166 @@
+@model PetMatch.Models.Animal
+
+@{
+    ViewData["Title"] = "Editar Animal";
+}
+
+<h1 class="page-title mb-4">EDITAR ANIMAL</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="FotoUrl" />
+    <input type="hidden" asp-for="DataCadastro" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <!-- SEÇÃO 1: IDENTIFICAÇÃO DO ANIMAL -->
+    <h2 class="section-title">IDENTIFICAÇÃO DO ANIMAL</h2>
+
+    <div class="row g-4 mb-4">
+        <!-- Coluna da Esquerda: Foto Atual / Nova Foto -->
+        <div class="col-md-3">
+            <label for="FotoUpload" class="photo-upload-box w-100">
+                @if (!string.IsNullOrEmpty(Model.FotoUrl))
+                {
+                    <div id="placeholderFoto" class="d-none"></div>
+                    <img id="previewFoto" src="@Model.FotoUrl" alt="@Model.Nome" />
+                }
+                else
+                {
+                    <div id="placeholderFoto">
+                        <i class="bi bi-image" style="font-size: 2.4rem; color: #1A365D;"></i>
+                        <div class="fw-bold mt-2" style="color: #1A365D;">Foto do Animal</div>
+                        <small class="text-muted">Clique para alterar foto</small>
+                    </div>
+                    <img id="previewFoto" src="#" alt="Preview" class="d-none" />
+                }
+            </label>
+            <input asp-for="FotoUpload" type="file" id="FotoUpload" accept="image/*" class="d-none" onchange="mostrarPreview(this)" />
+            <small class="text-muted d-block text-center mt-1">Clique na imagem para trocar</small>
+        </div>
+
+        <!-- Coluna da Direita: Campos de Identificação -->
+        <div class="col-md-9">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Nome" class="pm-label"></label>
+                    <input asp-for="Nome" class="pm-input" />
+                    <span asp-validation-for="Nome" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Especie" class="pm-label"></label>
+                    <select asp-for="Especie" class="pm-select">
+                        <option value="Cachorro">Cachorro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                    <span asp-validation-for="Especie" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-8">
+                    <label asp-for="Raca" class="pm-label"></label>
+                    <input asp-for="Raca" class="pm-input" />
+                    <span asp-validation-for="Raca" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Status" class="pm-label">Status de Adoção</label>
+                    <select asp-for="Status" class="pm-select">
+                        <option value="Disponível">Disponível</option>
+                        <option value="Adotado">Adotado</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Sexo" class="pm-label"></label>
+                    <select asp-for="Sexo" class="pm-select">
+                        <option value="Macho">Macho</option>
+                        <option value="Fêmea">Fêmea</option>
+                    </select>
+                    <span asp-validation-for="Sexo" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="Porte" class="pm-label"></label>
+                    <select asp-for="Porte" class="pm-select">
+                        <option value="Pequeno">Pequeno</option>
+                        <option value="Médio">Médio</option>
+                        <option value="Grande">Grande</option>
+                    </select>
+                    <span asp-validation-for="Porte" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="FaixaEtaria" class="pm-label"></label>
+                    <select asp-for="FaixaEtaria" class="pm-select">
+                        <option value="Filhote">Filhote</option>
+                        <option value="Adulto">Adulto</option>
+                        <option value="Idoso">Idoso</option>
+                    </select>
+                    <span asp-validation-for="FaixaEtaria" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 2: SAÚDE E COMPORTAMENTO -->
+    <h2 class="section-title mt-4">SAÚDE E COMPORTAMENTO</h2>
+
+    <div class="d-flex flex-wrap gap-4 mb-3">
+        <div class="form-check">
+            <input asp-for="Vacinado" class="form-check-input" style="border-color: #1A365D;" />
+            <label asp-for="Vacinado" class="form-check-label fw-semibold"></label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Castrado" class="form-check-input" style="border-color: #1A365D;" />
+            <label asp-for="Castrado" class="form-check-label fw-semibold"></label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="Vermifugado" class="form-check-input" style="border-color: #1A365D;" />
+            <label asp-for="Vermifugado" class="form-check-label fw-semibold"></label>
+        </div>
+
+        <div class="form-check">
+            <input asp-for="PossuiDeficiencia" class="form-check-input" style="border-color: #1A365D;" />
+            <label asp-for="PossuiDeficiencia" class="form-check-label fw-semibold"></label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OngId" class="pm-label"></label>
+        <select asp-for="OngId" asp-items="ViewBag.Ongs" class="pm-select"></select>
+        <span asp-validation-for="OngId" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="Observacoes" class="pm-label"></label>
+        <textarea asp-for="Observacoes" rows="4" class="pm-textarea"></textarea>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a asp-action="Index" class="btn-pm-outline px-4">CANCELAR</a>
+        <button type="submit" class="btn-pm-orange px-4">SALVAR ALTERAÇÕES</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function mostrarPreview(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('placeholderFoto').classList.add('d-none');
+                    var img = document.getElementById('previewFoto');
+                    img.src = e.target.result;
+                    img.classList.remove('d-none');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}
