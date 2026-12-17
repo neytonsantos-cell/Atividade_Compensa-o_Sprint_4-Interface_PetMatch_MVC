@@ -20,6 +20,7 @@ namespace PetMatch.Controllers
         }
 
         // GET: /Animais (Acessível para Admin e Cliente - Ordenado por Nome)
+        //Funcionamento do campo de busca na tela Index onde lista os animais
         public async Task<IActionResult> Index(string? buscaNome, string? filtroEspecie, string? filtroStatus)
         {
             var query = _context.Animais
@@ -50,6 +51,7 @@ namespace PetMatch.Controllers
         }
 
         // GET: /Animais/Details/5 (Acessível para Admin e Cliente)
+        // Funcionamento da tela detalhes do animal
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -64,7 +66,7 @@ namespace PetMatch.Controllers
         }
 
         // GET: /Animais/Create (Somente Admin)
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]// Apartir daqui somente quem loga com adm consegue acessar
         public IActionResult Create()
         {
             CarregarDropdownOngs();
@@ -188,7 +190,7 @@ namespace PetMatch.Controllers
                 _ => null
             };
         }
-
+        // Carrega o dropdown de ONGs em ordem de nome e carrega a lista de ONGs
         private void CarregarDropdownOngs(int? ongSelecionadaId = null)
         {
             var ongs = _context.Ongs.Where(o => o.Ativa).OrderBy(o => o.Nome).ToList();
